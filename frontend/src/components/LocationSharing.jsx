@@ -1,0 +1,134 @@
+import React, { useState, useEffect } from 'react';
+import { GoogleMap, LoadScript, Marker } from '@react-google-maps/api';
+import api from '../services/api';
+import './LocationSharing.css';
+import UserSearch from './UserSearch';
+import config from '../config';
+
+const LocationSharing = () => {
+    const [currentLocation, setCurrentLocation] = useState(null);
+    const [sharedLocations, setSharedLocations] = useState([]);
+    const [targetUserId, setTargetUserId] = useState('');
+    const [midpoint, setMidpoint] = useState(null);
+    const [selectedUser, setSelectedUser] = useState(null);
+
+    useEffect(() => {
+        // Get user's current location
+        if (navigator.geolocation) {
+            navigator.geolocation.watchPosition(
+                position => {
+                    const { latitude, longitude } = position.coords;
+                    setCurrentLocation({ lat: latitude, lng: longitude });
+                    updateLocation(latitude, longitude);
+                },
+                error => console.error(error),
+                { enableHighAccuracy: true }
+            );
+        }
+
+        // Fetch shared locations periodically
+        const interval = setInterval(fetchSharedLocations, config.locationPollingInterval);
+        return () => clearInterval(interval);
+    }, []);
+
+    const updateLocation = async (latitude, longitude) => {
+        try {
+            await api.put('/api/location/update', {
+                latitude,
+                longitude
+            });
+        } catch (error) {
+            console.error('Location update failed:', error);
+        }
+    };
+
+    const handleShareLocation = async () => {
+        try {
+            await api.post('/api/location/share', { targetUserId });
+            alert('Location shared successfully!');
+        } catch (error) {
+            console.error('Error sharing location:', error);
+        }
+    };
+
+    const fetchSharedLocations = async () => {
+        try {
+            const { data } = await api.get('/api/location/shared');
+            setSharedLocations(data.locations);
+        } catch (error) {
+            console.error('Error fetching shared locations:', error);
+        }
+    };
+
+    const calculateMidpoint = async (userId) => {
+        try {
+            const { data } = await api.get(`/api/location/midpoint/${userId}`);
+            setMidpoint(data.midpoint);
+        } catch (error) {
+            console.error('Error calculating midpoint:', error);
+        }
+    };
+
+    const handleUserSelect = (user) => {
+        setSelectedUser(user);
+        setTargetUserId(user._id);
+    };
+
+    return (
+        <div className="location-sharing">
+            <div className="search-section">
+                <h2>Share Your Location</h2>
+                <UserSearch onUserSelect={handleUserSelect} />
+                {selectedUser && (
+                    <div className="selected-user">
+                        <p>Selected user: {selectedUser.username}</p>
+                        <button onClick={handleShareLocation}>
+                            Share Location
+                        </button>
+                    </div>
+                )}
+            </div>
+
+            {config.googleMaps.apiKey ? <LoadScript googleMapsApiKey={config.googleMaps.apiKey}>
+                <GoogleMap
+                    center={currentLocation || { lat: 0, lng: 0 }}
+                    zoom={config.googleMaps.defaultZoom}
+                    mapContainerStyle={{ 
+                        width: '100%', 
+                        height: `${config.googleMaps.mapHeight}px` 
+                    }}
+                >
+                    {currentLocation && (
+                        <Marker
+                            position={currentLocation}
+                            label="You"
+                        />
+                    )}
+                    {sharedLocations.map(loc => (
+                        <Marker
+                            key={loc.userId}
+                            position={{
+                                lat: loc.location.coordinates[1],
+                                lng: loc.location.coordinates[0]
+                            }}
+                            label={loc.username}
+                            onClick={() => calculateMidpoint(loc.userId)}
+                        />
+                    ))}
+                    {midpoint && (
+                        <Marker
+                            position={{
+                                lat: midpoint.coordinates[1],
+                                lng: midpoint.coordinates[0]
+                            }}
+                            label="Meet"
+                            icon={config.googleMaps.meetpointIcon}
+                        />
+                    )}
+                </GoogleMap>
+            </LoadScript> : <p>Add REACT_APP_GOOGLE_MAPS_API_KEY to enable the map preview.</p>}
+        </div>
+    );
+};
+
+export default LocationSharing;

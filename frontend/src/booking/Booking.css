@@ -1,0 +1,59 @@
+.booking-container {
+  min-height: 100vh;
+  padding: 48px 20px;
+  background: #f5f7fb;
+  font-family: Arial, sans-serif;
+}
+
+.venue-summary,
+.booking-form {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(25, 45, 85, 0.1);
+}
+
+.venue-summary {
+  box-sizing: border-box;
+  padding: 24px 28px;
+  margin-bottom: 18px;
+}
+
+.venue-summary h2 { margin: 0 0 8px; color: #172554; }
+.venue-summary p { margin: 0; color: #556070; }
+.venue-rating { margin-top: 12px; color: #9a6700; }
+.booking-form { box-sizing: border-box; padding: 28px; }
+.booking-form .form-group { margin-bottom: 20px; }
+.booking-form label { display: block; margin-bottom: 7px; color: #334155; font-weight: 600; }
+.booking-form input,
+.booking-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+.booking-form textarea { min-height: 100px; resize: vertical; }
+.booking-summary { margin: 24px 0; padding: 18px; border-radius: 10px; background: #eff6ff; }
+.booking-summary h3 { margin: 0 0 12px; color: #1e3a8a; }
+.booking-summary p { margin: 8px 0; color: #334155; }
+.booking-summary .total-amount { color: #166534; font-size: 1.15rem; font-weight: 700; }
+.submit-button {
+  width: 100%;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.submit-button:hover { background: #1d4ed8; }
+
+@media (max-width: 560px) {
+  .booking-container { padding: 24px 12px; }
+  .venue-summary, .booking-form { padding: 20px; }
+}

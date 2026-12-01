@@ -1,0 +1,93 @@
+.profile-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.profile-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-icon:hover,
+.profile-icon:focus-visible {
+  outline: none;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 230px;
+  overflow: hidden;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2);
+  z-index: 1100;
+}
+
+.profile-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #eff6ff;
+  color: #172554;
+}
+
+.profile-dropdown-header span:last-child { display: grid; gap: 2px; min-width: 0; }
+.profile-dropdown-header strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-dropdown-header small { color: #64748b; font-size: 0.78rem; }
+
+.profile-dropdown-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 800;
+}
+
+.dropdown-item {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 16px;
+  border: 0;
+  background: #fff;
+  color: #1e293b;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: background-color 0.18s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus-visible { background: #f1f5f9; outline: none; }
+.dropdown-icon { width: 20px; text-align: center; font-size: 1rem; }
+.dropdown-divider { height: 1px; margin: 4px 0; background: #e2e8f0; }
+.logout { color: #b91c1c; }
+.logout:hover,
+.logout:focus-visible { background: #fef2f2; }
